@@ -9,7 +9,43 @@
  * text red (6.39:1 on the ground) and marks only the opening kicker. Red is never a hover
  * state and never an error colour: errors are ink with a heavy rule.
  *
- * Everything is scoped under .hl so the dashboard's palette remapping cannot reach it. */
+ * Served as a static asset with /index.html and /login.html: those two pages never run the
+ * Worker, so they cost no CPU and cannot fail with error 1102 on the Workers Free plan. */
+
+@font-face {
+	font-family: "Roboto Flex";
+	src: url("/roboto-flex-wdth-wght.woff2") format("woff2");
+	font-weight: 100 1000;
+	font-stretch: 25% 151%;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "JetBrains Mono";
+	src: url("/jetbrains-mono-wght.woff2") format("woff2");
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+html {
+	background: #0a0a0a;
+	color-scheme: dark;
+}
+
+body {
+	margin: 0;
+}
+
+.hl [hidden] {
+	display: none !important;
+}
+
+.hl :focus-visible {
+	outline: 2px solid #f2f0eb;
+	outline-offset: 3px;
+}
 
 .hl {
 	--hl-ground: #0a0a0a;
@@ -24,6 +60,8 @@
 	--hl-sans: "Roboto Flex", "Arial", system-ui, sans-serif;
 
 	display: grid;
+	/* minmax(0, 1fr): the one-line claim must never widen the page past the viewport. */
+	grid-template-columns: minmax(0, 1fr);
 	grid-template-rows: auto 1fr auto;
 	min-height: 100dvh;
 	background: var(--hl-ground);
@@ -38,9 +76,12 @@
 	-webkit-font-smoothing: antialiased;
 }
 
+.hl,
 .hl *,
 .hl *::before,
 .hl *::after {
+	/* No app reset on this static page: widths include padding, as under Tailwind's preflight. */
+	box-sizing: border-box;
 	border-radius: 0;
 	box-shadow: none;
 }
@@ -136,7 +177,7 @@
 /* The voice: widest step of the axis, one line, uppercase. */
 .hl-title {
 	margin: 0;
-	font-size: clamp(2.25rem, 12.4vw, 12rem);
+	font-size: clamp(2.25rem, 11vw, 11rem);
 	font-weight: 400;
 	font-stretch: 151%;
 	font-variation-settings: "wdth" 151;

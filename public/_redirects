@@ -1,0 +1,3 @@
+# The sign-in page is the static HASTE landing (public/index.html), served without running the
+# Worker. /login keeps working as an address for it.
+/login / 302

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { confirmPasswordReset } from "./utils";
+import { StaticPageLink } from "@/components/auth/static-page-link";
 
 export function ResetPasswordClient() {
 	const { t } = useLanguage();
@@ -63,9 +64,9 @@ export function ResetPasswordClient() {
 			}
 			footer={
 				done ? (
-					<Link href="/login" className="text-sm font-medium text-blue-600 hover:underline">
+					<StaticPageLink href="/login" className="text-sm font-medium text-blue-600 hover:underline">
 						{t("auth.reset.goToSignIn")}
-					</Link>
+					</StaticPageLink>
 				) : undefined
 			}
 		>
