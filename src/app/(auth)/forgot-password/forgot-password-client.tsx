@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { KeyRound } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
@@ -10,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { requestPasswordReset } from "./utils";
+import { StaticPageLink } from "@/components/auth/static-page-link";
 
 export function ForgotPasswordClient() {
 	const { t } = useLanguage();
@@ -48,9 +48,9 @@ export function ForgotPasswordClient() {
 					: t("auth.forgot.description")
 			}
 			footer={
-				<Link href="/login" className="text-sm text-neutral-500 hover:text-neutral-800">
+				<StaticPageLink href="/login" className="text-sm text-neutral-500 hover:text-neutral-800">
 					{t("auth.backToSignIn")}
-				</Link>
+				</StaticPageLink>
 			}
 		>
 			{!sent && (

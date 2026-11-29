@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+	<meta name="theme-color" content="#0a0a0a">
+	<title>Posta HASTE — Accedi</title>
+	<link rel="icon" href="/haste-mark-tight.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/icon-192.png">
+	<link rel="preload" href="/roboto-flex-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="/haste/landing.css">
+	<script src="/haste/landing.js" defer></script>
+</head>
+<!--
+	The public page of mail.haste.it, with the sign-in form on it. It is a static asset on purpose:
+	served before the Worker runs, it costs no CPU and cannot fail with error 1102 on the Workers
+	Free plan. /login redirects here (public/_redirects). The form talks to /api/auth/login and
+	/api/auth/mfa/verify exactly like the app's own LoginClient (see public/haste/landing.js).
+-->
+<body>
+	<div class="hl">
+		<header class="hl-bar">
+			<a href="https://haste.it" class="hl-bar__brand" aria-label="Torna su haste.it">
+				<img src="/haste-mark-tight.svg" alt="" width="44" height="30" class="hl-bar__mark">
+			</a>
+			<p class="hl-bar__host">mail.haste.it</p>
+			<a href="https://haste.it" class="hl-bar__back"><span aria-hidden="true">←</span> haste.it</a>
+		</header>
+
+		<main class="hl-main">
+			<section class="hl-claim" aria-labelledby="hl-title">
+				<p class="hl-kicker">§ 01 · Posta interna</p>
+				<h1 id="hl-title" class="hl-title">Posta HASTE</h1>
+			</section>
+
+			<section class="hl-intro">
+				<p class="hl-lead">La casella del collettivo HASTE. È riservata allo staff: accedi con il tuo account per aprire la posta.</p>
+				<dl class="hl-meta">
+					<div class="hl-meta__item">
+						<dt>Accesso</dt>
+						<dd>Solo staff</dd>
+					</div>
+					<div class="hl-meta__item">
+						<dt>Indirizzi</dt>
+						<dd>@haste.it</dd>
+					</div>
+					<div class="hl-meta__item">
+						<dt>Oggi</dt>
+						<dd><time id="hl-today"></time></dd>
+					</div>
+				</dl>
+			</section>
+
+			<section class="hl-login">
+				<form id="hl-login" class="hl-form" method="post" action="/" aria-labelledby="hl-form-title" novalidate>
+					<p class="hl-kicker hl-kicker--muted">§ 02 · Accesso</p>
+					<h2 id="hl-form-title" class="hl-form__title">Accedi</h2>
+					<div class="hl-field">
+						<label for="email" class="hl-field__label">Email</label>
+						<input id="email" name="email" type="email" class="hl-field__input" autocomplete="username" placeholder="nome@haste.it" required>
+					</div>
+					<div class="hl-field">
+						<div class="hl-field__row">
+							<label for="password" class="hl-field__label">Password</label>
+							<a href="/forgot-password" class="hl-link hl-link--small">Password dimenticata?</a>
+						</div>
+						<input id="password" name="password" type="password" class="hl-field__input" autocomplete="current-password" required>
+					</div>
+					<p class="hl-error" role="alert" hidden><span class="hl-error__label">Errore</span><span class="hl-error__text"></span></p>
+					<button type="submit" class="hl-submit"><span class="hl-submit__label">Accedi</span><span aria-hidden="true">→</span></button>
+				</form>
+
+				<form id="hl-mfa" class="hl-form" method="post" action="/" aria-labelledby="hl-mfa-title" novalidate hidden>
+					<p class="hl-kicker hl-kicker--muted">§ 02 · Secondo passaggio</p>
+					<h2 id="hl-mfa-title" class="hl-form__title">Verifica in due passaggi</h2>
+					<p class="hl-form__note">Inserisci il codice a 6 cifre della tua app di autenticazione o uno dei tuoi codici di recupero.</p>
+					<div class="hl-field">
+						<label for="code" class="hl-field__label">Codice</label>
+						<input id="code" name="code" class="hl-field__input hl-field__input--code" inputmode="numeric" autocomplete="one-time-code" placeholder="123 456" required>
+					</div>
+					<p class="hl-error" role="alert" hidden><span class="hl-error__label">Errore</span><span class="hl-error__text"></span></p>
+					<button type="submit" class="hl-submit"><span class="hl-submit__label">Verifica</span><span aria-hidden="true">→</span></button>
+					<button type="button" class="hl-link hl-link--quiet" data-back>← Torna all'accesso</button>
+				</form>
+			</section>
+		</main>
+
+		<footer class="hl-foot">
+			<p class="hl-foot__stamp">fretta di farci sentire</p>
+			<p class="hl-foot__note">HASTE Collective · Posta dello staff</p>
+		</footer>
+	</div>
+</body>
+</html>

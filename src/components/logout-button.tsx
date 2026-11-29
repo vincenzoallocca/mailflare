@@ -14,8 +14,11 @@ export function LogoutButton() {
 			className="w-full"
 			onClick={async () => {
 				const switched = await logoutClientSession();
-				router.replace(switched ? "/inbox" : "/login");
-				router.refresh();
+				// /login is the static HASTE page (public/index.html): load it, do not route to it.
+				if (switched) {
+					router.replace("/inbox");
+					router.refresh();
+				} else window.location.replace("/login");
 			}}
 		>
 			{t("auth.logout")}

@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { AlertTriangle, ArrowRight, CheckCircle2, LoaderCircle, MailPlus, XCircle } from "@/components/icons";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/language-provider";
@@ -20,10 +18,10 @@ import {
   submitRegistration,
 } from "./utils";
 import type { DomainPreflight, DomainSetupResult, SetupRequirementCheck } from "./types";
+import { StaticPageLink } from "@/components/auth/static-page-link";
 
 export function RegisterClient() {
   const { t } = useLanguage();
-  const router = useRouter();
   const [hasAdminAccount, setHasAdminAccount] = useState<boolean | null>(null);
   const [hasPrimaryDomain, setHasPrimaryDomain] = useState<boolean | null>(
     null,
@@ -219,13 +217,13 @@ export function RegisterClient() {
         icon={MailPlus}
         title={t("setup.closedTitle")}
         footer={
-          <Link
+          <StaticPageLink
             href="/login"
             className="inline-flex items-center gap-2 hover:underline"
           >
             {t("setup.signInInstead")}
             <ArrowRight className="h-4 w-4" />
-          </Link>
+          </StaticPageLink>
         }
       >
         <div className="space-y-5">
@@ -235,7 +233,7 @@ export function RegisterClient() {
           <Button
             type="button"
             className="h-11 w-full rounded-full px-6 active:scale-[0.98]"
-            onClick={() => router.push("/login")}
+            onClick={() => window.location.assign("/login")}
           >
             {t("setup.goToLogin")}
           </Button>

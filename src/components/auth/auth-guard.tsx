@@ -30,7 +30,7 @@ export function AuthGuard({ children, mode = "protected", requireMailbox, requir
 				}
 
 				if (response.status !== 200) {
-					if (mode === "protected" && response.status === 401) router.replace("/login");
+					if (mode === "protected" && response.status === 401) window.location.replace("/login");
 					else allowUnverified();
 					return;
 				}
@@ -72,7 +72,7 @@ export function AuthGuard({ children, mode = "protected", requireMailbox, requir
 		// stay usable; a protected page opens only for a browser that has signed in before, so an
 		// offline PWA keeps working while a stranger lands on the sign-in page, never on the dashboard.
 		function allowUnverified() {
-			if (mode === "protected" && !getClientSessionToken()) router.replace("/login");
+			if (mode === "protected" && !getClientSessionToken()) window.location.replace("/login");
 			else setAuthorized(true);
 		}
 
