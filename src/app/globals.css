@@ -46,6 +46,8 @@
 	font-family: "Roboto Flex";
 	src: url("/roboto-flex-wdth-wght.woff2") format("woff2");
 	font-weight: 100 1000;
+	/* The width axis: HASTE's hierarchy is drawn with font-stretch, not weight. */
+	font-stretch: 25% 151%;
 	font-style: normal;
 	font-display: swap;
 }

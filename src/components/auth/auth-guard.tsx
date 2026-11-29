@@ -6,6 +6,7 @@ import { fetchSessionInfo, peekSessionInfo } from "@/hooks/use-current-user";
 import type { AuthGuardProps } from "./auth-guard-types";
 import { LoadingTransition } from "@/components/loading-transition";
 import { saveUserTimeZonePreference } from "@/lib/time/client";
+import { getClientSessionToken } from "@/lib/auth/client";
 
 export function AuthGuard({ children, mode = "protected", requireMailbox, requireRole, requirePrimary, allowAuthenticated }: AuthGuardProps) {
 	const pathname = usePathname();
@@ -24,13 +25,13 @@ export function AuthGuard({ children, mode = "protected", requireMailbox, requir
 					: await fetchSessionInfo({ fresh: true });
 				if (cancelled) return;
 				if (!response) {
-					setAuthorized(true);
+					allowUnverified();
 					return;
 				}
 
 				if (response.status !== 200) {
 					if (mode === "protected" && response.status === 401) router.replace("/login");
-					else setAuthorized(true);
+					else allowUnverified();
 					return;
 				}
 
@@ -63,8 +64,16 @@ export function AuthGuard({ children, mode = "protected", requireMailbox, requir
 
 				setAuthorized(true);
 			} catch {
-				if (!cancelled) setAuthorized(true);
+				if (!cancelled) allowUnverified();
 			}
+		}
+
+		// The session could not be checked (offline, a proxy in front of the app, a 5xx). Public pages
+		// stay usable; a protected page opens only for a browser that has signed in before, so an
+		// offline PWA keeps working while a stranger lands on the sign-in page, never on the dashboard.
+		function allowUnverified() {
+			if (mode === "protected" && !getClientSessionToken()) router.replace("/login");
+			else setAuthorized(true);
 		}
 
 		void checkSession();
