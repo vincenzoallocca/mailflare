@@ -1,0 +1,486 @@
+/* HASTE landing — the public page of mail.haste.it.
+ *
+ * Follows haste.it's "Direction B" (docs/redesign/DESIGN_SYSTEM_B.md in the haste repo):
+ * near-black ground, off-white ink, one red. Hierarchy comes from the WIDTH of Roboto Flex
+ * (the wdth axis), never from bold; data and labels are in JetBrains Mono. Radius 0, no
+ * shadows, no gradients, no blur, no cards: rules and columns only.
+ *
+ * Red system: #D4200A is a surface and appears once (the submit button); #FF5A3D is the
+ * text red (6.39:1 on the ground) and marks only the opening kicker. Red is never a hover
+ * state and never an error colour: errors are ink with a heavy rule.
+ *
+ * Everything is scoped under .hl so the dashboard's palette remapping cannot reach it. */
+
+.hl {
+	--hl-ground: #0a0a0a;
+	--hl-ink: #f2f0eb;
+	--hl-ink-2: rgba(242, 240, 235, 0.72);
+	--hl-ink-3: rgba(242, 240, 235, 0.52);
+	--hl-rule: rgba(242, 240, 235, 0.14);
+	--hl-red: #d4200a;
+	--hl-red-text: #ff5a3d;
+	--hl-pad: clamp(1rem, 4vw, 3rem);
+	--hl-mono: "JetBrains Mono", ui-monospace, monospace;
+	--hl-sans: "Roboto Flex", "Arial", system-ui, sans-serif;
+
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	min-height: 100dvh;
+	background: var(--hl-ground);
+	color: var(--hl-ink);
+	font-family: var(--hl-sans);
+	font-size: 1.0625rem;
+	font-weight: 400;
+	font-synthesis: none;
+	font-variation-settings: "wdth" 100;
+	line-height: 1.6;
+	letter-spacing: 0;
+	-webkit-font-smoothing: antialiased;
+}
+
+.hl *,
+.hl *::before,
+.hl *::after {
+	border-radius: 0;
+	box-shadow: none;
+}
+
+/* ── Bar ─────────────────────────────────────────────────────────────── */
+
+.hl-bar {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 1.5rem;
+	min-height: 72px;
+	padding: 0 var(--hl-pad);
+	border-bottom: 1px solid var(--hl-rule);
+}
+
+.hl-bar__brand {
+	display: block;
+	line-height: 0;
+}
+
+.hl-bar__mark {
+	width: 44px;
+	height: auto;
+}
+
+.hl-bar__host,
+.hl-bar__back {
+	margin: 0;
+	font-family: var(--hl-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.22em;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.hl-bar__host {
+	color: var(--hl-ink-3);
+}
+
+.hl-bar__back {
+	/* Stays on the right edge even when the host label is hidden on phones. */
+	grid-column: 3;
+	color: var(--hl-ink-2);
+	text-decoration: none;
+	padding: 0.75rem 0;
+}
+
+.hl-bar__back:hover,
+.hl-bar__back:focus-visible {
+	color: var(--hl-ink);
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.35em;
+}
+
+/* ── Main grid ───────────────────────────────────────────────────────── */
+
+.hl-main {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	grid-template-areas:
+		"claim claim claim claim claim claim claim claim claim claim claim claim"
+		"intro intro intro intro intro intro .     login login login login login";
+	column-gap: clamp(1rem, 2vw, 2rem);
+	align-content: start;
+	width: 100%;
+	max-width: 1600px;
+	margin: 0 auto;
+	padding: 0 var(--hl-pad);
+}
+
+.hl-claim {
+	grid-area: claim;
+	padding: clamp(3rem, 8vh, 6rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+	border-bottom: 2px solid var(--hl-ink);
+}
+
+.hl-kicker {
+	margin: 0 0 1rem;
+	color: var(--hl-red-text);
+	font-family: var(--hl-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.22em;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+.hl-kicker--muted {
+	color: var(--hl-ink-3);
+}
+
+/* The voice: widest step of the axis, one line, uppercase. */
+.hl-title {
+	margin: 0;
+	font-size: clamp(2.25rem, 12.4vw, 12rem);
+	font-weight: 400;
+	font-stretch: 151%;
+	font-variation-settings: "wdth" 151;
+	line-height: 0.9;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.hl-intro {
+	grid-area: intro;
+	padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.hl-lead {
+	max-width: 46ch;
+	margin: 0;
+	color: var(--hl-ink-2);
+	font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+	line-height: 1.55;
+}
+
+.hl-meta {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	margin: clamp(2rem, 4vw, 3rem) 0 0;
+	border-top: 1px solid var(--hl-rule);
+}
+
+.hl-meta__item {
+	padding: 1rem 1rem 1rem 0;
+}
+
+.hl-meta__item + .hl-meta__item {
+	padding-left: 1rem;
+	border-left: 1px solid var(--hl-rule);
+}
+
+.hl-meta dt {
+	margin: 0 0 0.5rem;
+	color: var(--hl-ink-3);
+	font-family: var(--hl-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.22em;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+.hl-meta dd {
+	margin: 0;
+	font-family: var(--hl-mono);
+	font-size: clamp(0.9375rem, 1.3vw, 1.125rem);
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+/* ── Login ───────────────────────────────────────────────────────────── */
+
+.hl-login {
+	grid-area: login;
+	padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem);
+}
+
+.hl-form {
+	display: grid;
+	gap: 1.5rem;
+}
+
+.hl-form .hl-kicker {
+	margin-bottom: -1rem;
+}
+
+.hl-form__title {
+	margin: 0;
+	font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+	font-weight: 400;
+	font-stretch: 125%;
+	font-variation-settings: "wdth" 125;
+	line-height: 0.95;
+	text-transform: uppercase;
+}
+
+.hl-form__note {
+	margin: -0.5rem 0 0;
+	color: var(--hl-ink-2);
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+
+.hl-field {
+	display: grid;
+	gap: 0.25rem;
+}
+
+.hl-field__row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.hl-field__label {
+	color: var(--hl-ink-2);
+	font-family: var(--hl-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.22em;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+/* Full width, no panel, heavy bottom rule. The doubled class outweighs the app's
+   `.dark input` remapping. */
+.hl .hl-field__input {
+	width: 100%;
+	height: 3.25rem;
+	padding: 0;
+	border: 0;
+	border-bottom: 2px solid var(--hl-ink-3);
+	background: transparent;
+	color: var(--hl-ink);
+	font-family: var(--hl-sans);
+	font-size: 1.125rem;
+	font-variation-settings: "wdth" 100;
+	outline: none;
+	transition: border-color 0.15s ease;
+}
+
+.hl .hl-field__input::placeholder {
+	color: rgba(242, 240, 235, 0.32);
+}
+
+.hl .hl-field__input:hover {
+	border-bottom-color: var(--hl-ink-2);
+}
+
+.hl .hl-field__input:focus,
+.hl .hl-field__input:focus-visible {
+	/* One pixel heavier, pulled back so nothing below moves. */
+	border-bottom: 3px solid var(--hl-ink);
+	margin-bottom: -1px;
+	outline: none;
+}
+
+.hl .hl-field__input--code {
+	font-family: var(--hl-mono);
+	letter-spacing: 0.3em;
+}
+
+/* Browsers paint autofilled fields light; keep the ground. */
+.hl .hl-field__input:-webkit-autofill {
+	-webkit-text-fill-color: var(--hl-ink);
+	-webkit-box-shadow: 0 0 0 1000px var(--hl-ground) inset;
+	caret-color: var(--hl-ink);
+}
+
+.hl-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--hl-ink-2);
+	font: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.3em;
+	cursor: pointer;
+}
+
+.hl-link:hover,
+.hl-link:focus-visible {
+	color: var(--hl-ink);
+	text-decoration-thickness: 2px;
+}
+
+.hl-link--small {
+	font-family: var(--hl-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.08em;
+}
+
+.hl-link--quiet {
+	justify-self: start;
+	font-family: var(--hl-mono);
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-decoration: none;
+}
+
+/* Errors are ink, never red: on this brand a red error would read as decoration. */
+.hl-error {
+	display: grid;
+	gap: 0.25rem;
+	margin: 0;
+	padding: 0.25rem 0 0.25rem 1rem;
+	border-left: 2px solid var(--hl-ink);
+	color: var(--hl-ink);
+	font-size: 0.9375rem;
+	line-height: 1.45;
+}
+
+.hl-error__label {
+	color: var(--hl-ink-2);
+	font-family: var(--hl-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+}
+
+/* The page's one red surface. Hover changes the width of the type, not the colour. */
+.hl-submit {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	min-height: 3.5rem;
+	margin-top: 0.5rem;
+	padding: 0 1.25rem;
+	border: 0;
+	background: var(--hl-red);
+	color: var(--hl-ink);
+	font-family: var(--hl-sans);
+	font-size: 1.125rem;
+	font-weight: 400;
+	font-variation-settings: "wdth" 125;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.hl-submit:hover:not(:disabled),
+.hl-submit:focus-visible {
+	font-variation-settings: "wdth" 151;
+}
+
+.hl-submit:focus-visible {
+	outline: 2px solid var(--hl-ink);
+	outline-offset: 3px;
+}
+
+.hl-submit:disabled {
+	cursor: progress;
+	opacity: 0.72;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────── */
+
+.hl-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.75rem 2rem;
+	padding: 1.5rem var(--hl-pad);
+	border-top: 1px solid var(--hl-rule);
+}
+
+.hl-foot__stamp,
+.hl-foot__note {
+	margin: 0;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+.hl-foot__stamp {
+	font-size: 0.8125rem;
+	font-variation-settings: "wdth" 40;
+	letter-spacing: 0.5em;
+}
+
+.hl-foot__note {
+	color: var(--hl-ink-3);
+	font-family: var(--hl-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.22em;
+}
+
+/* ── Narrow screens: one column, the form right under the claim ───── */
+
+@media (max-width: 959px) {
+	.hl-main {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"claim"
+			"login"
+			"intro";
+	}
+
+	.hl-claim {
+		padding-top: clamp(2.5rem, 8vh, 4rem);
+	}
+
+	.hl-intro {
+		padding-bottom: 3rem;
+	}
+
+	.hl-login {
+		padding-bottom: 0;
+	}
+
+	.hl-lead {
+		order: -1;
+	}
+}
+
+@media (max-width: 479px) {
+	.hl-bar {
+		min-height: 60px;
+		gap: 1rem;
+	}
+
+	.hl-bar__host {
+		display: none;
+	}
+
+	.hl-meta {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.hl-meta__item,
+	.hl-meta__item + .hl-meta__item {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.875rem 0;
+		border-left: 0;
+		border-bottom: 1px solid var(--hl-rule);
+	}
+
+	.hl-meta dt {
+		margin: 0;
+	}
+
+	.hl-foot {
+		flex-direction: column;
+	}
+
+	.hl-foot__stamp {
+		letter-spacing: 0.32em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hl .hl-field__input {
+		transition: none;
+	}
+}
